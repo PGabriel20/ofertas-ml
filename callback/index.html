@@ -4,34 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Ofertas ML · Callback</title>
+<meta name="robots" content="noindex">
+<title>Ofertas ML · Authorization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 21l6-6 4 4 6-8' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
-<main>
-  <h1>Autorização</h1>
-  <div class="card" id="box">
-    <p id="msg">Nenhum código recebido.</p>
-    <code class="code" id="code" hidden></code>
-    <button id="copy" hidden>Copiar código</button>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="../">
+      <span class="logo-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/></svg></span>
+      Ofertas ML
+    </a>
   </div>
-  <p>Cole o código no terminal, no comando <code>ofertas auth</code>. Esta página não envia o código para nenhum servidor.<br>
-  Paste this code into the local tool. This page does not send it anywhere.</p>
+</nav>
+
+<main class="center">
+  <div class="auth">
+    <div class="card">
+      <div class="status" id="status">
+        <div class="icon" id="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></div>
+        <div>
+          <h1 id="title">Aguardando autorização</h1>
+          <p id="desc">Nenhum código recebido. Inicie pelo comando <code>ofertas auth</code>.</p>
+        </div>
+      </div>
+      <div class="codebox" id="codebox" hidden>
+        <code id="code"></code>
+        <button class="btn btn-primary" id="copy" type="button">Copiar</button>
+      </div>
+      <p class="hint" id="hint" hidden>Cole o código no terminal para concluir. Ele vale por poucos minutos e não é enviado para nenhum servidor.</p>
+    </div>
+  </div>
 </main>
+
 <script>
   const q = new URLSearchParams(location.search);
   const code = q.get("code"), err = q.get("error");
-  const msg = document.getElementById("msg"), el = document.getElementById("code"), btn = document.getElementById("copy");
+  const $ = id => document.getElementById(id);
+  const ok = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
   if (code) {
-    msg.textContent = "Código de autorização:";
-    el.textContent = code; el.hidden = false; btn.hidden = false;
-    btn.onclick = async () => {
-      try { await navigator.clipboard.writeText(code); btn.textContent = "Copiado!"; }
-      catch { getSelection().selectAllChildren(el); btn.textContent = "Selecione e copie (Ctrl+C)"; }
+    $("status").classList.add("ok");
+    $("icon").innerHTML = ok;
+    $("title").textContent = "Autorização concluída";
+    $("desc").textContent = "Copie o código abaixo:";
+    $("code").textContent = code;
+    $("codebox").hidden = false;
+    $("hint").hidden = false;
+    $("copy").onclick = async () => {
+      try { await navigator.clipboard.writeText(code); $("copy").textContent = "Copiado ✓"; }
+      catch { getSelection().selectAllChildren($("code")); $("copy").textContent = "Ctrl+C"; }
     };
     history.replaceState(null, "", location.pathname);
   } else if (err) {
-    msg.textContent = "Erro: " + err + (q.get("error_description") ? " — " + q.get("error_description") : "");
+    $("status").classList.add("err");
+    $("title").textContent = "Autorização não concluída";
+    $("desc").textContent = err + (q.get("error_description") ? ": " + q.get("error_description") : "");
   }
 </script>
 </body>
