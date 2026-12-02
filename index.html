@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ofertas ML</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Ofertas ML</h1>
+  <p>Personal, read-only tool that produces daily price reports for products on Mercado Livre, using only the official Mercado Livre API.<br>
+  Ferramenta pessoal, somente leitura, que gera relatórios diários de preço de produtos do Mercado Livre usando apenas a API oficial.</p>
+
+  <h2>What it does</h2>
+  <div class="card"><ol>
+    <li>Once a day, reads best-sellers by category (<code>/highlights</code>) and item / catalog prices (<code>/items</code>, <code>/items/{id}/sale_price</code>, <code>/products</code>).</li>
+    <li>Keeps a 30-day price history of those products (product ID, title, category, link and price; no personal data).</li>
+    <li>Flags items whose current price is below their 30-day median and lists them in a report.</li>
+    <li>I review the report and pick products to recommend as a member of the Mercado Livre Affiliates and Creators Program. Affiliate links are created <strong>manually</strong> in the official Link Generator.</li>
+  </ol></div>
+
+  <h2>What it does not do</h2>
+  <div class="card"><ul>
+    <li>No web scraping, browser extensions or bots on the website or the affiliate portal.</li>
+    <li>No creating or editing listings, prices, sales, shipments or messages.</li>
+    <li>No automated affiliate link generation, link shortening or message sending.</li>
+    <li>Used only with the owner's own account. No third-party users.</li>
+  </ul></div>
+
+  <h2>Technical details</h2>
+  <div class="card"><ul>
+    <li>OAuth 2.0 authorization code flow with read-only scope; tokens stored locally.</li>
+    <li>About 1,000 read requests per day, run once a day, with exponential backoff on rate limits (HTTP 429).</li>
+    <li>Redirect URL: <code>callback/</code> on this site, which only displays the authorization code so the owner can paste it into the local tool. Nothing is sent to any server.</li>
+  </ul></div>
+
+  <footer>Personal project · not affiliated with or endorsed by Mercado Livre.</footer>
+</main>
+</body>
+</html>

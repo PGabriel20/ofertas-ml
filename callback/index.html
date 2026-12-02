@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Ofertas ML · Callback</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <h1>Autorização</h1>
+  <div class="card" id="box">
+    <p id="msg">Nenhum código recebido.</p>
+    <code class="code" id="code" hidden></code>
+    <button id="copy" hidden>Copiar código</button>
+  </div>
+  <p>Cole o código no terminal, no comando <code>ofertas auth</code>. Esta página não envia o código para nenhum servidor.<br>
+  Paste this code into the local tool. This page does not send it anywhere.</p>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get("code"), err = q.get("error");
+  const msg = document.getElementById("msg"), el = document.getElementById("code"), btn = document.getElementById("copy");
+  if (code) {
+    msg.textContent = "Código de autorização:";
+    el.textContent = code; el.hidden = false; btn.hidden = false;
+    btn.onclick = async () => {
+      try { await navigator.clipboard.writeText(code); btn.textContent = "Copiado!"; }
+      catch { getSelection().selectAllChildren(el); btn.textContent = "Selecione e copie (Ctrl+C)"; }
+    };
+    history.replaceState(null, "", location.pathname);
+  } else if (err) {
+    msg.textContent = "Erro: " + err + (q.get("error_description") ? " — " + q.get("error_description") : "");
+  }
+</script>
+</body>
+</html>
